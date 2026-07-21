@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to Chess Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}" />
+</head>
+<body>
+  <div class="background-overlay">
+    <div class="welcome-container">
+      <h1 class="title">Welcome to <span>CHESS GAME</span></h1>
+      <div style="margin-top: 30px;">
+        <button onclick="startGame('ai')" class="start-btn">Play vs AI</button>
+        <button onclick="startGame('multi')" class="start-btn">Multiplayer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function startGame(mode) {
+      localStorage.setItem("gameMode", mode);
+      window.location.href = "/game";
+    }
+  </script>
+</body>
+</html>

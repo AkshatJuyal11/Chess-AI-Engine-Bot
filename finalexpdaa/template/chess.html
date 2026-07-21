@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chess</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='chess.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <div id="mode-selection">
+      <h2>Select Game Mode</h2>
+      <button id="aiModeBtn">Play vs AI</button>
+      <button id="multiModeBtn">Multiplayer</button>
+    </div>
+
+    <div id="game-controls" style="display: none;">
+      <div id="message">Click "Start" to begin.</div>
+      <div class="controls">
+        <button id="startBtn">Start</button>
+        <button id="resetBtn">Reset</button>
+        <button id="replayBtn">Replay</button>
+        <button id="downloadBtn">Download Game</button>
+        <button id="loadBtn">Load Game</button>
+        <input type="file" id="loadFile" accept=".json" style="display: none;" />
+      </div>
+
+      <div style="display: flex; justify-content: center;">
+        <div id="captured-black" class="captured"></div>
+        <div id="chessboard" class="board"></div>
+        <div id="captured-white" class="captured"></div>
+      </div>
+
+      <div id="game-over" class="game-over hidden">Game Over</div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='chess.js') }}"></script>
+</body>
+</html>

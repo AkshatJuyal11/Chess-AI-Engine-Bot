@@ -1,0 +1,59 @@
+# Byte-compiled / optimized / DLLs
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln
+
+# Logs
+*.log
+
+# Test / coverage / caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# Misc
+Thumbs.db
+npm-debug.log*
+.DS_Store
+*.pyc
+
+# Ignore local secrets and env files
+.env
+.env.*
+
+# Optional: compiled extensions
+*.so
+
+# Keep project files tracked
+!/finalexpdaa/**

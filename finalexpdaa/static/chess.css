@@ -1,0 +1,166 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #838060;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 5px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+.captured-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.captured {
+  width: 60px;
+  min-height: 480px;
+  background-color: #444;
+  color: white;
+  padding: 10px;
+  font-size: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 60px);
+  grid-template-rows: repeat(8, 60px);
+  border: 4px solid #222;
+}
+
+.square {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-sizing: border-box;
+  transition: background-color 0.2s;
+}
+
+.white {
+  background-color: #f0d9b5;
+}
+
+.black {
+  background-color: #b58863;
+}
+
+.square:hover {
+  outline: 2px solid gold;
+}
+
+.piece {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.piece:active {
+  transform: scale(1.2);
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #fff;
+  background-color: #222;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.game-over {
+  margin-top: 20px;
+  font-size: 32px;
+  font-weight: bold;
+  color: red;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  animation: pulse 1s infinite alternate;
+}
+
+.game-over.show {
+  opacity: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+.highlight {
+  background-color: rgba(255, 255, 0, 0.5) !important;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.captured {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 10px;
+  font-size: 28px;
+  min-height: 480px;
+}
+
+/* Animation for win/loss/draw */
+@keyframes celebrate {
+  0% { transform: scale(1); color: #0f0; }
+  50% { transform: scale(1.3); color: #fff; }
+  100% { transform: scale(1); color: #0f0; }
+}
+
+@keyframes defeat {
+  0% { transform: scale(1); color: #f00; }
+  50% { transform: scale(1.3); color: #fff; }
+  100% { transform: scale(1); color: #f00; }
+}
+
+@keyframes neutral {
+  0% { transform: scale(1); color: #ff0; }
+  50% { transform: scale(1.3); color: #fff; }
+  100% { transform: scale(1); color: #ff0; }
+}
+
+.game-won {
+  animation: celebrate 1s infinite alternate;
+}
+
+.game-lost {
+  animation: defeat 1s infinite alternate;
+}
+
+.game-draw {
+  animation: neutral 1s infinite alternate;
+}
